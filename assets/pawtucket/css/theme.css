@@ -1,0 +1,5 @@
+/* May Weber theme. Loads after the default theme's main.css. */
+
+.navbar {
+	border-top: 1rem solid maroon;
+}

@@ -26,7 +26,11 @@ $_CA_THEMES_BY_DEVICE = [
 |--------|----------|
 | `assets/pawtucket/css/` | Styles; start with `theme.css` |
 | `assets/pawtucket/graphics/` | Images and logos |
-| `conf/` | Configuration overrides |
+| `conf/` | Settings, copied from `themes/default/conf/` |
 | `views/` | Page templates |
 
-To change a page, copy its template from `themes/default/views/` to the same path here, then edit the copy. Anything not in this theme falls back to `default`.
+To change a page, copy its template from `themes/default/views/` to the same path here, then edit the copy.
+
+If a file is missing from `views/` or `assets/`, CA uses the one from the `default` theme. This doesn't apply to `conf/`, so keep all of those files here. Without `assets.conf`, for example, the theme's styles don't load.
+
+For more, see CA's guide, [Defining Your Own Theme](https://pawtucket2.readthedocs.io/en/latest/pawtucket/themes/defining.html) (written for v1.8).
