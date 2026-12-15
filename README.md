@@ -9,7 +9,7 @@ For the local environment, project documentation, and data migration, see [luc-l
 From Pawtucket2's `themes/` folder, clone this repo as `mayweber`:
 
 ```bash
-git clone git@github.com:luc-libraries/mayweber-theme.git mayweber
+git clone https://github.com/luc-libraries/mayweber-theme.git mayweber
 ```
 
 Then set the theme in Pawtucket2's `setup.php`:
@@ -33,4 +33,25 @@ To change a page, copy its template from `themes/default/views/` to the same pat
 
 If a file is missing from `views/` or `assets/`, CA uses the one from the `default` theme. This doesn't apply to `conf/`, so keep all of those files here. Without `assets.conf`, for example, the theme's styles don't load.
 
-For more, see CA's guide, [Defining Your Own Theme](https://pawtucket2.readthedocs.io/en/latest/pawtucket/themes/defining.html) (written for v1.8).
+## Publishing changes
+
+1. On your Mac, check the change at <https://ca.ddev.site/pawtucket2/>. Then, from this folder:
+
+   ```bash
+   git add .
+   git commit -m "Describe the change"
+   git push
+   ```
+
+2. On the production server, pull it down. **This updates the live site right away.**
+
+   ```bash
+   cd /var/www/html/providence/pawtucket2
+   sudo -u apache git -C themes/mayweber pull
+   ```
+
+3. Check the live site. If the change doesn't show, do a hard refresh (Cmd-Shift-R).
+
+## More help
+
+See CA's guide, [Defining Your Own Theme](https://pawtucket2.readthedocs.io/en/latest/pawtucket/themes/defining.html) (written for v1.8).
